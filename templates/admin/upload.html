@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Upload Certificate - {{ student['name'] }} | TEK-UP Admin{% endblock %}
+
+{% block navbar %}
+<nav class="navbar">
+    <a href="{{ url_for('admin_dashboard') }}" class="navbar-brand">
+        <div class="logo-icon" style="background:linear-gradient(135deg,#ef4444,#ec4899);">A</div>
+        <span>TEK<span class="highlight">-UP</span> Admin</span>
+    </a>
+    <div class="navbar-links">
+        <a href="{{ url_for('admin_student_detail', student_id=student['id']) }}">← Back to Student</a>
+        <span class="user-badge" style="color:var(--accent-red);border-color:rgba(239,68,68,0.2);background:rgba(239,68,68,0.1);">🔐 {{ session.username }}</span>
+        <a href="{{ url_for('admin_logout') }}" class="btn-logout">Logout</a>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="login-card" style="max-width:560px;">
+        <div class="card-header">
+            <div class="icon-circle" style="background:linear-gradient(135deg,#10b981,#06b6d4);">📤</div>
+            <h1>Upload Certificate</h1>
+            <p>Upload admission certificate for <strong>{{ student['name'] }}</strong></p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages">
+            {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('admin_upload', student_id=student['id']) }}" enctype="multipart/form-data" id="upload-form">
+            <div class="upload-zone" id="upload-zone">
+                <div class="upload-icon">📁</div>
+                <p><strong>Click to select a file</strong></p>
+                <p style="font-size:0.8rem;margin-top:0.5rem;">Upload any file type — PDF, image, document, etc.</p>
+                <input type="file" name="file" id="file-input" required>
+            </div>
+            <p id="file-name" style="text-align:center;margin-top:0.8rem;color:var(--accent-cyan);font-size:0.85rem;display:none;"></p>
+            <button type="submit" class="btn btn-success btn-block" style="margin-top:1.5rem;">
+                📤 Upload File
+            </button>
+            <div style="text-align:center;margin-top:1rem;">
+                <a href="{{ url_for('admin_student_detail', student_id=student['id']) }}" class="btn btn-outline btn-block">← Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const fileInput = document.getElementById('file-input');
+    const fileName = document.getElementById('file-name');
+    const uploadZone = document.getElementById('upload-zone');
+    fileInput.addEventListener('change', function() {
+        if (this.files.length > 0) {
+            fileName.textContent = '📎 Selected: ' + this.files[0].name;
+            fileName.style.display = 'block';
+            uploadZone.style.borderColor = 'var(--accent-green)';
+            uploadZone.style.background = 'rgba(16,185,129,0.05)';
+        }
+    });
+</script>
+{% endblock %}

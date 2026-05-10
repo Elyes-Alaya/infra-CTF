@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}404 - Not Found | TEK-UP{% endblock %}
+
+{% block navbar %}
+<nav class="navbar">
+    <a href="/" class="navbar-brand">
+        <div class="logo-icon">T</div>
+        <span>TEK<span class="highlight">-UP</span></span>
+    </a>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="error-page">
+    <h1>404</h1>
+    <p>The page you're looking for doesn't exist or has been moved.</p>
+    <a href="/" class="btn btn-primary">← Back to Home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+# ignore files infra-CTF
+.terraform
+.terraform/*
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+terraform.tfstate.backup
+terraform.tfstate
+.terraform.lock.hcl

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Add Student | TEK-UP Admin{% endblock %}
+
+{% block navbar %}
+<nav class="navbar">
+    <a href="{{ url_for('admin_dashboard') }}" class="navbar-brand">
+        <div class="logo-icon" style="background:linear-gradient(135deg,#ef4444,#ec4899);">A</div>
+        <span>TEK<span class="highlight">-UP</span> Admin</span>
+    </a>
+    <div class="navbar-links">
+        <a href="{{ url_for('admin_dashboard') }}">← Dashboard</a>
+        <span class="user-badge" style="color:var(--accent-red);border-color:rgba(239,68,68,0.2);background:rgba(239,68,68,0.1);">🔐 {{ session.username }}</span>
+        <a href="{{ url_for('admin_logout') }}" class="btn-logout">Logout</a>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="login-card" style="max-width:520px;">
+        <div class="card-header">
+            <div class="icon-circle" style="background:linear-gradient(135deg,#10b981,#06b6d4);">➕</div>
+            <h1>Add New Student</h1>
+            <p>Register a new student to the system</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages">
+            {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('admin_add_student') }}" id="add-student-form">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="e.g. Ahmed Ben Salem" required>
+            </div>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" class="form-control" placeholder="e.g. ahmed" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="text" id="password" name="password" class="form-control" placeholder="e.g. ahmed123" required>
+            </div>
+            <button type="submit" class="btn btn-success btn-block">
+                ✅ Create Student
+            </button>
+            <div style="text-align:center;margin-top:1rem;">
+                <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline btn-block">← Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

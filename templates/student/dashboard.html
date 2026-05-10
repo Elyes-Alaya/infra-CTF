@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | TEK-UP Student Portal{% endblock %}
+
+{% block navbar %}
+<nav class="navbar">
+    <a href="/" class="navbar-brand">
+        <div class="logo-icon">T</div>
+        <span>TEK<span class="highlight">-UP</span></span>
+    </a>
+    <div class="navbar-links">
+        <span class="user-badge">👤 {{ session.username }}</span>
+        <a href="{{ url_for('student_logout') }}" class="btn-logout">Logout</a>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-messages">
+        {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    {% if student %}
+    <div class="profile-header">
+        <div class="profile-avatar">{{ student['name'][0] }}</div>
+        <div class="profile-info">
+            <h1>{{ student['name'] }}</h1>
+            <p class="moy-display">
+                Average:
+                {% if student['moy'] >= 14 %}
+                <span class="badge badge-success">{{ student['moy'] }}/20</span>
+                {% elif student['moy'] >= 10 %}
+                <span class="badge badge-warning">{{ student['moy'] }}/20</span>
+                {% else %}
+                <span class="badge badge-danger">{{ student['moy'] }}/20</span>
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card blue">
+            <div class="stat-icon">📚</div>
+            <div class="stat-value">{{ results|length }}</div>
+            <div class="stat-label">Courses</div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-icon">📊</div>
+            <div class="stat-value">{{ student['moy'] }}</div>
+            <div class="stat-label">Average Grade</div>
+        </div>
+        <div class="stat-card purple">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-value">{% if student['moy'] >= 10 %}Pass{% else %}Fail{% endif %}</div>
+            <div class="stat-label">Status</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header-bar">
+            <h2>📋 Course Results</h2>
+        </div>
+        <div class="table-wrapper">
+            {% if results %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Course</th>
+                        <th>Grade</th>
+                        <th>Status</th>
+                        <th>File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in results %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td><strong>{{ result['course'] }}</strong></td>
+                        <td>
+                            <span style="font-family:'JetBrains Mono',monospace;font-weight:600;">
+                                {{ result['grade'] }}/20
+                            </span>
+                        </td>
+                        <td>
+                            {% if result['grade'] >= 14 %}
+                            <span class="badge badge-success">Excellent</span>
+                            {% elif result['grade'] >= 10 %}
+                            <span class="badge badge-warning">Pass</span>
+                            {% else %}
+                            <span class="badge badge-danger">Fail</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if result['file_path'] %}
+                            <a href="{{ url_for('static', filename=result['file_path']) }}" class="btn btn-outline btn-sm">📄 View</a>
+                            {% else %}
+                            <span style="color:var(--text-muted);">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <p>No course results available yet.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">⚠️</div>
+        <p>Student profile not found.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

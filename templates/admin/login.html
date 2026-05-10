@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Admin Login | TEK-UP University{% endblock %}
+
+{% block navbar %}
+<nav class="navbar">
+    <a href="/" class="navbar-brand">
+        <div class="logo-icon" style="background:linear-gradient(135deg,#ef4444,#ec4899);">A</div>
+        <span>TEK<span class="highlight">-UP</span> Admin</span>
+    </a>
+    <div class="navbar-links">
+        <span class="user-badge" style="color:var(--accent-red);border-color:rgba(239,68,68,0.2);background:rgba(239,68,68,0.1);">🔐 Admin Portal</span>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="login-card">
+        <div class="card-header">
+            <div class="icon-circle" style="background:linear-gradient(135deg,#ef4444,#ec4899);">🔐</div>
+            <h1>Admin Login</h1>
+            <p>TEK-UP Administration Panel</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages">
+            {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">⚠️ {{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('admin_login') }}" id="admin-login-form">
+            <div class="form-group">
+                <label for="username">Admin Username</label>
+                <input type="text" id="username" name="username" class="form-control"
+                       placeholder="Enter admin username" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" class="form-control"
+                       placeholder="Enter admin password" required>
+            </div>
+            <button type="submit" class="btn btn-danger btn-block" id="admin-login-btn">
+                Admin Sign In →
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
